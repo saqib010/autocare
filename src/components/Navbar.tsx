@@ -10,7 +10,8 @@ import { useTheme } from '../hooks/useTheme';
 import { WhatsAppIcon } from './Icons';
 import { Logo } from './Logo';
 
-const ids = navigation.map((n) => n.id);
+// Booking has its own button rather than a menu entry; it sits just before Contact on the page.
+const ids = navigation.flatMap((n) => (n.id === 'contact' ? ['book', n.id] : [n.id]));
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -73,7 +74,7 @@ export function Navbar() {
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="icon-btn hidden sm:inline-flex" aria-label="Chat on WhatsApp">
             <WhatsAppIcon size={18} />
           </a>
-          <button type="button" onClick={() => requestBooking()} className="btn-primary hidden md:inline-flex">
+          <button type="button" onClick={() => requestBooking()} aria-current={active === 'book' ? 'location' : undefined} className={`btn-primary hidden md:inline-flex ${active === 'book' ? 'ring-2 ring-accent ring-offset-2 ring-offset-bg' : ''}`}>
             Book Now
           </button>
           <button type="button" className="icon-btn xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>

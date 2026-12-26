@@ -5,6 +5,8 @@ export const navigation = [
   { id: 'work', label: 'Our Work' },
   { id: 'team', label: 'Our Team' },
   { id: 'reviews', label: 'Reviews' },
+  { id: 'offers', label: 'Offers' },
+  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 

@@ -4,6 +4,7 @@ import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 
 export function Team() {
+  if (!team.length) return null;
   return (
     <section id="team" className="section">
       <div className="shell">

@@ -7,6 +7,12 @@ import { Eyebrow } from '../components/SectionHeading';
 
 export function About() {
   const s = business.stats;
+  const figures = [
+    { v: s.technicians, suffix: '', label: 'Skilled technicians' },
+    { v: s.jobsCompleted, suffix: '+', label: 'Jobs completed' },
+    { v: s.satisfaction, suffix: '%', label: 'Customer satisfaction' },
+    { v: brands.length, suffix: '+', label: 'Brands serviced' },
+  ].filter((x) => x.v > 0);
   return (
     <section id="about" className="section">
       <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -44,15 +50,11 @@ export function About() {
         </Reveal>
       </div>
 
+      {figures.length > 1 && (
       <div className="shell mt-14">
         <Reveal>
           <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {[
-              { v: s.technicians, suffix: '', label: 'Skilled technicians' },
-              { v: s.jobsCompleted, suffix: '+', label: 'Jobs completed' },
-              { v: s.satisfaction, suffix: '%', label: 'Customer satisfaction' },
-              { v: brands.length, suffix: '+', label: 'Brands serviced' },
-            ].map((x) => (
+            {figures.map((x) => (
               <div key={x.label} className="group flex flex-col rounded-3xl bg-muted p-5 transition duration-300 odd:bg-muted hover:-translate-y-1 hover:bg-night hover:text-white sm:p-7">
                 <dt className="order-2 mt-1 text-sm text-soft group-hover:text-white/70">{x.label}</dt>
                 <dd className="font-display text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">
@@ -61,10 +63,9 @@ export function About() {
               </div>
             ))}
           </dl>
-          <p className="mt-3">
-          </p>
         </Reveal>
       </div>
+      )}
     </section>
   );
 }

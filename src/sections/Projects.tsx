@@ -16,6 +16,8 @@ export function Projects() {
   const current = index === null ? null : list[index];
   const step = (d: number) => setIndex((i) => (i! + d + list.length) % list.length);
 
+  if (!projects.length) return null;
+
   return (
     <section id="work" className="tone-soft panel">
       <div className="shell">

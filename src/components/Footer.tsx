@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { business, footerServiceLinks, navigation } from '../config';
-import { directionsUrl, formatTime, hasEmail, hasPhone, mailtoUrl, telUrl, whatsappUrl } from '../hooks/links';
+import { directionsUrl, formatTime, hasEmail, hasPhone, mailtoUrl, telUrl, telUrl2, whatsappUrl } from '../hooks/links';
 import { FacebookIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from './Icons';
 import { Logo } from './Logo';
 import { Modal } from './Modal';
@@ -38,7 +38,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <h2 className={title}>Quick links</h2>
-          <ul>{navigation.filter((n) => n.id !== 'reviews').map((n) => <li key={n.id}><a className={link} href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+          <ul>{navigation.map((n) => <li key={n.id}><a className={link} href={`#${n.id}`}>{n.label}</a></li>)}</ul>
         </nav>
         <div>
           <h2 className={title}>Services</h2>
@@ -48,6 +48,7 @@ export function Footer() {
           <h2 className={title}>Contact</h2>
           <ul className="break-words">
             {hasPhone && <li><a className={link} href={telUrl}>Phone: {business.phone}</a></li>}
+            {telUrl2 && <li><a className={link} href={telUrl2}>Phone: {business.phone2}</a></li>}
             <li><a className={link} href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
             {hasEmail && <li><a className={link} href={mailtoUrl()}>{business.email}</a></li>}
             <li><a className={link} href={directionsUrl} target="_blank" rel="noopener noreferrer">{business.address}</a></li>
@@ -59,7 +60,7 @@ export function Footer() {
         </div>
       </div>
       <p aria-hidden className="pointer-events-none -mb-2 bg-linear-to-b from-white/15 to-transparent bg-clip-text text-center font-display text-[11vw] leading-none font-extrabold tracking-[-0.05em] whitespace-nowrap text-transparent select-none">
-        {business.name}
+        {business.shortName}
       </p>
       <div className="border-t border-white/10">
         <div className="shell flex flex-col gap-3 py-6 pb-28 text-sm text-white/65 md:flex-row md:items-center md:justify-between md:pr-28 md:pb-6">

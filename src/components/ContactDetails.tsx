@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Clock, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { business } from '../config';
-import { directionsUrl, formatTime, hasEmail, hasPhone, mailtoUrl, openStatus, telUrl, whatsappUrl } from '../hooks/links';
+import { directionsUrl, formatTime, hasEmail, hasPhone, mailtoUrl, openStatus, telUrl, telUrl2, whatsappUrl } from '../hooks/links';
 import { WhatsAppIcon } from './Icons';
 
 export function ContactDetails() {
@@ -10,6 +10,7 @@ export function ContactDetails() {
   useEffect(() => setStatus(openStatus()), []);
   const items = [
     ...(hasPhone ? [{ icon: <Phone size={18} aria-hidden />, label: 'Phone', value: business.phone, href: telUrl }] : []),
+    ...(telUrl2 ? [{ icon: <Phone size={18} aria-hidden />, label: 'Second phone', value: business.phone2, href: telUrl2 }] : []),
     { icon: <WhatsAppIcon size={18} />, label: 'WhatsApp', value: hasPhone ? `+${business.whatsapp.replace(/^92(...)/, '92 $1 ')}` : 'Send us a message', href: whatsappUrl(), external: true },
     ...(hasEmail ? [{ icon: <Mail size={18} aria-hidden />, label: 'Email', value: business.email, href: mailtoUrl() }] : []),
     { icon: <MapPin size={18} aria-hidden />, label: 'Address', value: business.address, href: directionsUrl, external: true },

@@ -15,6 +15,7 @@ const wall = [...others, ...featured];
 export function Testimonials() {
   const [index, setIndex] = useState(0);
   const [all, setAll] = useState(false);
+  if (!testimonials.length) return null;
   const t = featured[index];
   const go = (i: number) => setIndex((i + featured.length) % featured.length);
 

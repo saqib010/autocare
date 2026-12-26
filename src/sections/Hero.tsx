@@ -27,7 +27,7 @@ export function Hero() {
         <div className="grid items-center gap-10 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-12">
           <div>
             <div className="rise">
-              <Eyebrow>Trusted Automotive Service · {business.city}</Eyebrow>
+              <Eyebrow>EFI · Hybrid · Electric · Car AC · {business.city}</Eyebrow>
             </div>
             <h1 className="mt-6 text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.045em] sm:text-6xl xl:text-[4.5rem]">
               {'Expert Car Care. Reliable Repairs. Every Time.'.split(' ').map((word, i) => (
@@ -39,7 +39,7 @@ export function Hero() {
               ))}
             </h1>
             <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-soft" style={{ animationDelay: '120ms' }}>
-              From routine maintenance to complex repairs, we provide dependable automotive services with skilled technicians, quality workmanship, and customer-first service.
+              From routine maintenance to complex repairs, we look after EFI, hybrid and electric cars with careful workmanship and customer-first service.
             </p>
             <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '180ms' }}>
               <button type="button" onClick={() => requestBooking()} className="btn-primary min-h-13 px-7 text-base">
@@ -50,7 +50,7 @@ export function Hero() {
               </a>
             </div>
             <ul className="rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium" style={{ animationDelay: '240ms' }}>
-              {[`${s.yearsExperience}+ years of experience`, `${s.jobsCompleted.toLocaleString('en-PK')}+ jobs`, 'Estimate before work', 'Updates on WhatsApp'].map((t) => (
+              {[`${s.yearsExperience}+ years of experience`, 'EFI, hybrid and electric', 'Estimate before work', 'Updates on WhatsApp'].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <Check size={16} aria-hidden className="text-accent-ink" /> {t}
                 </li>
@@ -60,6 +60,7 @@ export function Hero() {
 
           <div className="relative max-lg:order-first">
             <HeroSlider />
+            {averageRating > 0 && (
             <div className="bob card float absolute top-4 right-4 flex items-center max-sm:hidden gap-3 py-2.5 pr-4 pl-2.5">
               <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-on-accent">
                 <Star size={18} fill="currentColor" aria-hidden />
@@ -69,6 +70,7 @@ export function Hero() {
                 <span className="text-soft">Customer rating</span>
               </p>
             </div>
+            )}
           </div>
         </div>
 

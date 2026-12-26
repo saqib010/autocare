@@ -11,7 +11,9 @@ export const whatsappUrl = (message = `Assalam o Alaikum, I would like to ask ab
 export const mailtoUrl = (subject = 'Service enquiry', body = '') =>
   `mailto:${business.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
 
-export const telUrl = `tel:${business.phone.replace(/[^\d+X]/g, '')}`;
+const dial = (n: string) => `tel:${n.replace(/[^\d+X]/g, '')}`;
+export const telUrl = dial(business.phone);
+export const telUrl2 = business.phone2 ? dial(business.phone2) : '';
 
 export const directionsUrl =
   business.mapsUrl ||

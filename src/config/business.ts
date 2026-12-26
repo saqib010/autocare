@@ -13,8 +13,9 @@ export interface DayHours {
   close: string | null;
 }
 
+// listed in the order the working week runs, ending on the Friday holiday
 const week = (open: string, close: string): DayHours[] =>
-  (['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const).map((day) => ({
+  (['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'] as const).map((day) => ({
     day,
     open,
     close,
@@ -24,36 +25,40 @@ export const business = {
   /** true asks search engines not to list the site. Set to false when ready to be found. */
   hideFromSearch: true,
 
-  name: 'Torque Point Motors',
-  owner: 'Muhammad Asif',
-  tagline: 'Driven by trust. Tuned to last.',
+  name: 'Bilal Motors Workshop & Car AC',
+  /** Shown large in the logo, with the tagline under it. */
+  shortName: 'Bilal Motors',
+  owner: 'M. Bilal Mehar',
+  tagline: 'Workshop & Car AC',
   /** Path inside /public, e.g. "/images/logo.svg". Empty shows the built-in mark. */
   logo: '',
   description:
-    'A Faisalabad car workshop with around 20 years of experience, offering diagnostics, servicing, repairs, body work and detailing for everyday cars.',
+    'Car workshop and AC specialist in Faisalabad with around 20 years of experience, working on EFI, hybrid and electric vehicles.',
 
   city: 'Faisalabad',
   country: 'Pakistan',
-  address: 'Susan Road, Madina Town, Faisalabad, Pakistan',
+  address: 'Goraya Road, opposite PHA Office, Shoaib Bilal Market, Faisalabad, Pakistan',
 
   /** Shown to visitors. Use +92 format, e.g. "+92 300 1234567". */
-  phone: '+92 3XX XXXXXXX',
+  phone: '+92 321 7718007',
+  /** Second line. Leave empty if there is none. */
+  phone2: '+92 319 7718007',
   /** Digits only with country code, no "+" or spaces, e.g. "923001234567". */
-  whatsapp: '923XXXXXXXXX',
-  email: 'info@example.com',
+  whatsapp: '923217718007',
+  email: 'mianbilal8007@gmail.com',
 
   /** "Share → Embed a map" src URL from Google Maps. Empty shows a location card. */
   mapEmbedUrl: '',
   /** Normal Google Maps share link used by "Get directions". */
   mapsUrl: '',
 
-  hours: [...week('09:00', '19:00'), { day: 'Sunday', open: null, close: null }] as DayHours[],
+  hours: [...week('09:00', '19:00'), { day: 'Friday', open: null, close: null }] as DayHours[],
   timeZone: 'Asia/Karachi',
 
   /** Leave a URL empty to hide that icon. */
   social: {
-    facebook: 'https://facebook.com/',
-    instagram: 'https://instagram.com/',
+    facebook: '',
+    instagram: '',
     youtube: '',
     tiktok: '',
   },
@@ -62,12 +67,12 @@ export const business = {
   /** On Vercel the live domain is detected automatically; this is the fallback. */
   siteUrl: 'https://your-project.vercel.app',
 
-  /** Headline figures shown across the site. */
+  /** Headline figures. A figure set to 0 is not shown. */
   stats: {
     yearsExperience: 20,
-    jobsCompleted: 12000,
-    technicians: 9,
-    satisfaction: 96,
+    jobsCompleted: 0,
+    technicians: 0,
+    satisfaction: 0,
   },
 };
 

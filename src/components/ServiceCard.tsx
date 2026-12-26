@@ -4,7 +4,7 @@ import { requestBooking } from '../hooks/booking';
 import { Photo } from './Photo';
 
 const icons: Record<string, LucideIcon> = {
-  'general-maintenance': Wrench, diagnostics: Activity, 'engine-repair': Cog, brakes: Disc3, suspension: MoveVertical,
+  'general-maintenance': Wrench, diagnostics: Activity, 'hybrid-ev': Zap, 'engine-repair': Cog, brakes: Disc3, suspension: MoveVertical,
   transmission: Settings, oil: Droplets, ac: Snowflake, battery: BatteryCharging, electrical: Zap, alignment: Gauge,
   body: PaintRoller, detailing: Sparkles, inspection: ClipboardCheck,
 };

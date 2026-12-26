@@ -30,6 +30,8 @@ export const faqs = [
   { q: 'Can I request a service estimate through WhatsApp?', a: 'Yes. Send your car make, model, year and a description or photo of the problem. An initial estimate may change after physical inspection.' },
   { q: 'What are your opening hours?', a: `We are open ${openDays.length} days a week${closed.length ? ` and closed on ${closed.join(' and ')}` : ''}. See the contact section for exact timings, and call ahead on public holidays.` },
   { q: 'Do you provide genuine replacement parts?', a: 'Availability varies by model. We tell you whether a part is genuine, OEM or aftermarket before fitting it, so you can decide.' },
+  { q: 'Do you work on hybrid and electric cars?', a: 'Yes. We work on EFI, hybrid and electric vehicles. Message us with the model and the problem so we can plan the visit.' },
+  { q: 'Is there a guarantee on parts?', a: 'Imported and electrical parts do not carry a guarantee. We tell you this before fitting them.' },
   { q: 'How long does a typical repair take?', a: 'Routine services are often same-day. Larger engine, transmission or paint jobs can take several days. We give an estimate after inspection.' },
   { q: 'Do you offer a vehicle inspection before purchase?', a: 'Yes. Our inspection covers mechanical, electrical and body checks and gives you a list of findings before you buy.' },
 ];
